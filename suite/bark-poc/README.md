@@ -76,9 +76,9 @@ git -C trezor-suite      switch bark-poc
 > `bark` is otherwise pulled from a published git rev (`bark-0.2.3`) by
 > `bark-ffi`, so you don't strictly need the `bark` checkout just to run the PoC.
 > You only need it for bark-ffi's contract test (§9). `bark-ffi`'s branch also
-> carries a **dev-only `[patch]`** pointing bark at a local path — it's ignored
-> when bark-ffi is built as a dependency (which is what the web build does), so
-> it doesn't affect the PoC.
+> carries a **dev-only `[patch]`** pointing at `../bark` (the sibling clone
+> above) — it's ignored when bark-ffi is built as a dependency (which is what the
+> web build does), so it doesn't affect the PoC.
 
 ---
 
@@ -182,7 +182,8 @@ against the JS shim. It needs `bark`'s `test-util` feature (hence the dev
 
 ```sh
 cd bark-ffi
-# ensure the [patch] in Cargo.toml points at your local ../bark checkout
+# the dev [patch] in Cargo.toml already points at ../bark (the sibling clone),
+# so with the §3 layout this resolves as-is
 wasm-pack test --headless --firefox -- --no-default-features --features wasm-web,contract-test
 ```
 
