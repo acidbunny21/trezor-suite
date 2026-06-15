@@ -4852,6 +4852,10 @@ export const messages = defineMessages({
         id: 'TR_PAYMENT_METHOD_UNKNOWN',
         defaultMessage: 'Unknown',
     },
+    TR_BARK_POC: {
+        id: 'TR_BARK_POC',
+        defaultMessage: 'Bark',
+    },
     TR_DASHBOARD: {
         id: 'TR_DASHBOARD',
         defaultMessage: 'Dashboard',

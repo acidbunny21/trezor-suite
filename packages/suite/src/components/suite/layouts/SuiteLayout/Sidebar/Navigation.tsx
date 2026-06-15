@@ -40,6 +40,12 @@ export const Navigation = ({ children }: NavigationProps) => {
                     goToRoute: startRoute,
                     routes: [startRoute],
                 },
+                {
+                    nameId: 'TR_BARK_POC',
+                    icon: 'coins',
+                    goToRoute: 'bark-index',
+                    routes: ['bark-index'],
+                },
                 ...(!isBtcOnly
                     ? [
                           {

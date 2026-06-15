@@ -120,6 +120,11 @@ export const routes = [
         app: 'password-manager',
     },
     {
+        name: 'bark-index',
+        pattern: '/bark',
+        app: 'bark',
+    },
+    {
         name: 'settings-index',
         pattern: '/settings',
         app: 'settings',

@@ -50,6 +50,9 @@ export const webComponents: Record<PageName, LazyExoticComponent<ComponentType>>
         () => import(/* webpackChunkName: "notifications" */ 'src/views/suite/notifications'),
     ),
 
+    // bark (Ark wallet PoC)
+    'bark-index': lazy(() => import(/* webpackChunkName: "bark" */ 'src/views/bark')),
+
     // wallet
     'wallet-index': lazy(() =>
         import(/* webpackChunkName: "wallet" */ 'src/views/wallet/transactions/Transactions').then(
