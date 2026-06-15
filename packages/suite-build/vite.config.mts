@@ -5,7 +5,8 @@ import { execSync } from 'child_process';
 import fs, { readdirSync } from 'fs';
 import { createRequire } from 'module';
 import { resolve } from 'path';
-import { Plugin, ViteDevServer, build, defineConfig } from 'vite';
+import { fileURLToPath } from 'url';
+import { Plugin, ViteDevServer, build, defineConfig, searchForWorkspaceRoot } from 'vite';
 import wasm from 'vite-plugin-wasm';
 
 import { suiteVersion } from '../suite/package.json';
@@ -650,12 +651,29 @@ export default defineConfig({
             // Exclude connect and transport to prevent pre-bundling issues with bridge URL construction and exports
             '@trezor/connect',
             '@trezor/transport',
+            // bark PoC: it ships wasm; don't pre-bundle it
+            '@secondts/bark-web',
+            // bark PoC: Evolu creates its SQLite worker via
+            // `new Worker(new URL("Db.worker.js", import.meta.url))`; pre-bundling
+            // breaks that URL so the worker never loads and queries hang. Serve
+            // these as real files instead.
+            '@evolu/common',
+            '@evolu/web',
+            '@evolu/sqlite-wasm',
         ],
     },
     server: {
         port: 8000,
         open: false,
         host: true,
+        // bark PoC: @secondts/bark-web is linked from a sibling repo (outside the
+        // workspace root), so allow Vite to serve its wasm/JS assets.
+        fs: {
+            allow: [
+                searchForWorkspaceRoot(process.cwd()),
+                resolve(fileURLToPath(new URL('.', import.meta.url)), '../../../bark-ffi-bindings'),
+            ],
+        },
         watch: {
             ignored: ['**/node_modules/**', '**/dist/**', '**/.nx/**', '**/.git/**'],
         },

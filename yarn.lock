@@ -8415,6 +8415,12 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@secondts/bark-web@link:../../../bark-ffi-bindings/web::locator=%40suite%2Fbark-poc%40workspace%3Asuite%2Fbark-poc":
+  version: 0.0.0-use.local
+  resolution: "@secondts/bark-web@link:../../../bark-ffi-bindings/web::locator=%40suite%2Fbark-poc%40workspace%3Asuite%2Fbark-poc"
+  languageName: node
+  linkType: soft
+
 "@sentry-internal/browser-utils@npm:10.50.0":
   version: 10.50.0
   resolution: "@sentry-internal/browser-utils@npm:10.50.0"
@@ -14484,6 +14490,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@suite/bark-poc@workspace:*, @suite/bark-poc@workspace:suite/bark-poc":
+  version: 0.0.0-use.local
+  resolution: "@suite/bark-poc@workspace:suite/bark-poc"
+  dependencies:
+    "@evolu/common": "npm:8.0.0-next.5"
+    "@evolu/web": "npm:3.0.0-next.1"
+    "@secondts/bark-web": "link:../../../bark-ffi-bindings/web"
+    react: "npm:19.2.4"
+  languageName: unknown
+  linkType: soft
+
 "@suite/desktop-update@workspace:*, @suite/desktop-update@workspace:suite/desktop-update":
   version: 0.0.0-use.local
   resolution: "@suite/desktop-update@workspace:suite/desktop-update"
@@ -16621,6 +16638,7 @@ __metadata:
     "@suite/analytics": "workspace:*"
     "@suite/authenticity-checks": "workspace:*"
     "@suite/backup": "workspace:*"
+    "@suite/bark-poc": "workspace:*"
     "@suite/desktop-update": "workspace:*"
     "@suite/device": "workspace:*"
     "@suite/discreet-mode": "workspace:*"
